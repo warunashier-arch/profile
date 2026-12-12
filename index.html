@@ -1,1 +1,273 @@
-hello sayang
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Kamu 💌</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #fff0f5;
+      background-image: radial-gradient(#ff8fa3 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      padding: 28px 22px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      max-width: 390px;
+      width: 100%;
+    }
+    .emoji {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 21px;
+      color: #2d2d2d;
+      margin: 0 0 8px;
+    }
+    p {
+      font-size: 14.5px;
+      color: #555;
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+    .btn-area {
+      position: relative;
+      height: 140px;
+      width: 100%;
+    }
+    button {
+      position: absolute;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: left 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.15s ease;
+    }
+    #btn-1 {
+      background-color:#ff4d6d;
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(255, 77, 109, 0.35);
+      left: 12%;
+      top: 10px;
+    }
+    #btn-2 {
+      background-color: #ff85a1;
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(255, 133, 161, 0.35);
+      left: 52%;
+      top: 10px;
+    }
+
+    /* Gaya Foto */
+    #foto-gebetan {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #ff8fa3;
+      background-size: cover;
+      background-position: center;
+      margin: 0 auto 20px auto;
+      display: block;
+      background-image: url('erli.jpg'); /* <--- GANTI LINK FOTO DI SINI */
+      display: none; /* Sembunyikan foto dulu, muncul setelah 3x pencet */
+    }
+
+    /* Gaya Amplop */
+    .amplop-wrapper {
+      display: none;
+      margin-top: 10px;
+      animation: muncul 0.5s ease forwards;
+    }
+    @keyframes muncul {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .amplop-box {
+      background: #ffccd5;
+      border: 2px solid #ff8fa3;
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    .amplop-box:active {
+      transform: scale(0.97);
+    }
+    .amplop-tutup {
+      font-size: 44px;
+      margin-bottom: 6px;
+    }
+    .isi-surat {
+      display: none;
+      background: #fff9fa;
+      border: 1.5px dashed #ff8fa3;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.6;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    /* Cipratan Bunga */
+    .cipratan {
+      position: fixed;
+      font-size: 26px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+      animation: meledak 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes meledak {
+      0% {
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="foto-gebetan"></div> <!-- Elemen Foto -->
+    <div class="emoji" id="emoji-utama">>w<</div>
+    <h1 id="judul">hello my beloved personn!</h1>
+    <p id="subteks">
+     we passed long time together, tapi janggal gak sih kalo kita gak....
+    </p>
+
+    <div class="btn-area" id="area-tombol">
+      <button id="btn-1" onclick="pencetTombol(1)">jadian?</button>
+      <button id="btn-2" onclick="pencetTombol(2)">JADIANNN</button>
+    </div>
+
+    <!-- Bagian Amplop yang Muncul Setelah 3x Pencet -->
+    <div class="amplop-wrapper" id="amplop-wrapper">
+      <div class="amplop-box" id="amplop-tertutup" onclick="bukaAmplop()">
+        <div class="amplop-tutup">💌</div>
+        <strong style="color: #c9184a;">a letter for "kesan pesan"</strong>
+        <div style="font-size: 12.5px; color: #666; margin-top: 4px;">
+          (Tap the letter for open it!)
+        </div>
+      </div>
+
+      <!-- EDIT ISI SURAT KAMU DI BAWAH INI -->
+      <div class="isi-surat" id="isi-surat">
+        <strong>for my beloved person,</strong><br><br>
+        Honestly, aku masih ngerasa speechless tapi so happy banget karena akhirnya kamu nerima aku jadi pacar kamu. Dari awal aku udah yakin sama kamu, dan melihat kita yang memang sama-sama suka bikin perasaan ini feels right to begin new journey.
+​Aku juga bersyukur banget karena aku udah dipercaya Bunda—padahal aslinya kamu nggak boleh pacaran, tapi Bunda justru ngebolehin kalau sama aku. Kepercayaan itu bikin aku pengen jaga kamu sebaik mungkin, step by step, tanpa bikin kamu ngerasa terbebani.
+​Menurutku, ini memang hari yang paling tepat buat ngucapin semuanya ke kamu. Thank you for choosing me, ya. Sekarang kita resmi mulai cerita baru bareng-bareng, dan aku nggak sabar buat ngejalanin hari-hari ke depan sama kamu, love u babeee.<br><br>
+        <em style="color: #c9184a;">— your bf now and your bff forever</em>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hitungan = { 1: 0, 2: 0 };
+    let selesai = false;
+
+function pencetTombol(nomor = 1) {
+      if (selesai) return;
+
+      hitungan[nomor]++;
+      const btn = document.getElementById("btn-" + nomor);
+      const area = document.getElementById("area-tombol");
+
+      // Jika tombol yang sama sudah dipencet 3 kali
+      if (hitungan[nomor] >= 3) {
+        selesai = true;
+        cipratanBunga(btn);
+
+        area.style.display = "none";
+        document.getElementById("foto-gebetan").style.display = "block"; // Tampilkan foto
+        document.getElementById("emoji-utama").style.display = "none"; // Sembunyikan emoji
+        document.getElementById("judul").textContent = "Yeayyy Ketangkep!!";
+        document.getElementById("subteks").textContent = "i know exactly wich answer u want to choose><";
+        document.getElementById("amplop-wrapper").style.display = "block";
+        return;
+      }
+
+      // Jika belum 3 kali, tombol loncat menghindar ke posisi acak
+      const maxX = area.clientWidth - btn.offsetWidth;
+      const maxY = area.clientHeight - btn.offsetHeight;
+
+      const acakX = Math.max(0, Math.floor(Math.random() * maxX));
+      const acakY = Math.max(0, Math.floor(Math.random() * maxY));
+
+      btn.style.left = acakX + "px";
+      btn.style.top = acakY + "px";
+
+      // Ubah teks tombol sesuai jumlah pencetan
+      if (hitungan[nomor] === 1) {
+        btn.textContent = "u missed it babe";
+      } else if (hitungan[nomor] === 2) {
+        btn.textContent = "akhh cmonn u can do itt";
+      }
+    }
+
+    function cipratanBunga(elemenSumber = document.body) {
+
+      const daftarBunga = ["🌸", "🌺", "🌷", "🌹", "💐", "💮", "💖", "✨"];
+      const rect = elemenSumber.getBoundingClientRect();
+      const pusatX = rect.left + rect.width / 2;
+      const pusatY = rect.top + rect.height / 2;
+
+      // Munculkan 45 bunga menyebar dari titik tombol terakhir dipencet
+      for (let i = 0; i < 45; i++) {
+        const bunga = document.createElement("div");
+        bunga.className = "cipratan";
+        bunga.textContent = daftarBunga[Math.floor(Math.random() * daftarBunga.length)];
+
+        bunga.style.left = pusatX + "px";
+        bunga.style.top = pusatY + "px";
+
+        const sudut = Math.random() * Math.PI * 2;
+        const jarak = 80 + Math.random() * 240;
+        const tx = Math.cos(sudut) * jarak + "px";
+        const ty = Math.sin(sudut) * jarak + "px";
+
+        bunga.style.setProperty("--tx", tx);
+        bunga.style.setProperty("--ty", ty);
+
+        document.body.appendChild(bunga);
+        setTimeout(() => bunga.remove(), 1400);
+      }
+    }
+
+    function bukaAmplop() {
+      document.getElementById("amplop-tertutup").style.display = "none";
+      document.getElementById("isi-surat").style.display = "block";
+      // Tambah cipratan bunga lagi pas amplop dibuka
+      cipratanBunga(document.getElementById("isi-surat"));
+    }
+  </script>
+</body>
+</html>
